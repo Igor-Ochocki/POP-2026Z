@@ -1,0 +1,180 @@
+.player-map-view {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.player-map-view__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16rem;
+  gap: 1rem;
+  align-items: start;
+}
+
+.player-map-view__map {
+  width: 100%;
+  max-height: 65vh;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  touch-action: none;
+  user-select: none;
+}
+
+.player-map-view__container {
+  fill: color-mix(in srgb, var(--color-surface) 35%, transparent);
+  stroke: var(--color-border);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  pointer-events: none;
+}
+
+.player-map-view__passage {
+  stroke: var(--color-text-dim);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  pointer-events: none;
+}
+
+.player-map-view__room-group {
+  outline: none;
+}
+
+.player-map-view__room-group--accessible {
+  cursor: pointer;
+}
+
+.player-map-view__room-group--accessible:focus-visible {
+  outline: none;
+}
+
+.player-map-view__room {
+  fill: var(--color-surface-light);
+  stroke: var(--color-border);
+  stroke-width: 2;
+  cursor: pointer;
+}
+
+.player-map-view__room-group--outline {
+  opacity: 0.65;
+}
+
+.player-map-view__room-group--outline .player-map-view__room {
+  fill: transparent;
+  stroke-dasharray: 6 4;
+}
+
+.player-map-view__room-group--selected .player-map-view__room {
+  stroke: var(--color-primary);
+  stroke-width: 4;
+}
+
+.player-map-view__room-group--accessible:focus-visible .player-map-view__room {
+  stroke: var(--color-primary);
+  stroke-width: 4;
+}
+
+.player-map-view__room-label {
+  fill: var(--color-text);
+  font: var(--font-label);
+  pointer-events: none;
+  user-select: none;
+}
+
+.player-map-view__panel {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  align-content: start;
+}
+
+.player-map-view__legend {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.player-map-view__details {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.player-map-view__details-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.player-map-view__details h3,
+.player-map-view__details p {
+  margin: 0;
+}
+
+.player-map-view__details h3 {
+  font: var(--font-emph);
+}
+
+.player-map-view__legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.player-map-view__legend-swatch {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.player-map-view__legend-swatch--accessible {
+  background: var(--color-surface-light);
+}
+
+.player-map-view__legend-swatch--outline {
+  border-style: dashed;
+  background: transparent;
+}
+
+.player-map-view__legend-passage {
+  width: 1.5rem;
+  height: 0;
+  flex: 0 0 auto;
+  border-top: 2px dashed var(--color-text-dim);
+}
+
+.player-map-view__status,
+.player-map-view__error {
+  margin: 0;
+  padding: 1rem;
+}
+
+.player-map-view__error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--color-error);
+}
+
+@media (max-width: 48rem) {
+  .player-map-view__content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .player-map-view__map {
+    max-height: none;
+  }
+
+  .player-map-view__panel {
+    grid-row: 2;
+  }
+
+  .player-map-view__error {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

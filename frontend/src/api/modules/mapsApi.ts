@@ -12,6 +12,12 @@ import type {
   PassageDTO as MapPassageDTO,
   RoomDTO as MapRoomDTO,
 } from '@app-types/map';
+import type {
+  PlayerMapDTO,
+  PlayerPassageDTO,
+  PlayerRoomDTO,
+  RoomAccess,
+} from '@app-types/playerMap';
 
 interface PositionPayload {
   x: number;
@@ -47,6 +53,31 @@ interface RoomPayload {
   items: InventoryItemPayload[];
   sensors: PositionedPayload[];
   qr_codes: PositionedPayload[];
+}
+
+interface PlayerPassagePayload {
+  passage_id: number;
+  room1_id: number;
+  room2_id: number;
+}
+
+interface PlayerRoomPayload {
+  room_id: number;
+  access: RoomAccess;
+  position: PositionPayload;
+  width: number;
+  height: number;
+  name: string | null;
+  description: string | null;
+}
+
+interface PlayerMapPayload {
+  map_id: string;
+  game_id: string;
+  name: string;
+  character_id: string;
+  rooms: PlayerRoomPayload[];
+  passages: PlayerPassagePayload[];
 }
 
 const fromPosition = (position: PositionPayload): PositionDTO => ({
@@ -174,8 +205,30 @@ const fromMapSchema = (schema: MapSchema): GameMapDTO => ({
   isValid: schema.isValid,
 });
 
+const fromPlayerMapPayload = (payload: PlayerMapPayload): PlayerMapDTO => ({
+  mapId: payload.map_id,
+  gameId: payload.game_id,
+  name: payload.name,
+  characterId: payload.character_id,
+  rooms: payload.rooms.map((room): PlayerRoomDTO => ({
+    roomId: room.room_id,
+    access: room.access,
+    position: fromPosition(room.position),
+    width: room.width,
+    height: room.height,
+    name: room.name,
+    description: room.description,
+  })),
+  passages: payload.passages.map((passage): PlayerPassageDTO => ({
+    passageId: passage.passage_id,
+    room1Id: passage.room1_id,
+    room2Id: passage.room2_id,
+  })),
+});
+
 export interface IMapsApi {
   getMap(gameId: string, userId: string): Promise<GameMapDTO>;
+  getPlayerMap(gameId: string, userId: string): Promise<PlayerMapDTO>;
   editMap(dto: MapSaveDTO): Promise<GameMapDTO>;
   getRoom(gameId: string, roomId: number, userId: string): Promise<RoomDTO>;
   getInventoryItems(
@@ -196,6 +249,14 @@ export const createMapsApi = (http: AxiosInstance): IMapsApi => ({
       params: { user_id: userId },
     });
     return fromMapSchema(data);
+  },
+
+  getPlayerMap: async (gameId, userId) => {
+    const { data } = await http.get<PlayerMapPayload>(
+      `/games/${gameId}/map/player`,
+      { params: { user_id: userId } },
+    );
+    return fromPlayerMapPayload(data);
   },
 
   editMap: async ({ gameId, userId, map }) => {

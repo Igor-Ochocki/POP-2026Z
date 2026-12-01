@@ -15,6 +15,7 @@ import { MapEditorView } from '@views/MapEditorView/MapEditorView';
 import { VictoryConditionView } from '@views/VictoryConditionView/VictoryConditionView';
 import { DisplayActionsView } from '@views/DisplayActionsView/DisplayActionsView';
 import { RoomEditView } from '@views/RoomEditView/RoomEditView';
+import { PlayerMapView } from '@views/PlayerMapView/PlayerMapView';
 
 export const router = createBrowserRouter([
   {
@@ -45,6 +46,10 @@ export const router = createBrowserRouter([
         element: <NewTaskView />,
       },
       { path: 'creator/games/:gameId/map', element: <MapEditorView /> },
+      {
+        path: 'games/:gameId/map/player',
+        element: <PlayerMapView />,
+      },
       {
         path: 'creator/games/:gameId/scenario/victory-condition',
         element: <VictoryConditionView />,
