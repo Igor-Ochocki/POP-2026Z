@@ -14,10 +14,8 @@ hide empty members
 
 title PU35 Wyświetlenie interaktywnej mapy terenu - widok
 
-class "Widok bieżącej gry\n(poza PU35)" as CurrentGameView <<View>> <<ND>>
 class PlayerMapView <<View>>
-class PlayerMapCanvas <<Component>>
-class PlayerRoomDetailsPanel <<Component>>
+class PlayerMapRoomDetailsPanel <<Component>>
 class PlayerMapViewModel <<State>>
 
 interface IPlayerMapActions <<interface>>
@@ -27,34 +25,11 @@ class PlayerMapWindows
 PlayerMapWindows .u.|> IPlayerMapWindows
 PlayerMapWindows --> PlayerMapView
 
-CurrentGameView --> IPlayerMapActions : onOpenPlayerMap (PU35)
 PlayerMapView --> PlayerMapViewModel : renderuje stan
-PlayerMapView --> IPlayerMapActions : onRetryLoading
-PlayerMapView *-- "1" PlayerMapCanvas
-PlayerMapView o-- "0..1" PlayerRoomDetailsPanel : wybrana dostępna komnata
-PlayerMapCanvas --> IPlayerMapActions : onRoomSelected (kliknięcie)
-PlayerRoomDetailsPanel --> IPlayerMapActions : onRoomDetailsClosed
-
-note right of PlayerMapView
-    Widok wyłącznie renderuje PlayerMapViewModel
-    i przekazuje zdarzenia użytkownika przez IPlayerMapActions.
-    Widok nie wywołuje API, nawigacji ani logiki biznesowej.
-end note
-
-note bottom of PlayerMapCanvas
-    Renderuje komnaty i przejścia ze state.map.
-    Kliknięcie komnaty wywołuje onRoomSelected(roomId).
-end note
-
-note bottom of PlayerRoomDetailsPanel
-    Pokazuje szczegóły wybranej komnaty tylko dla access = accessible.
-    Dla access = outline renderowany jest wyłącznie zarys komnaty.
-end note
-
-note left of CurrentGameView
-    Umowny widok bieżącej gry, z którego gracz otwiera PU35.
-    Taki widok nie istnieje w obecnym frontendzie.
-end note
+PlayerMapView --> IPlayerMapActions : onReloadPlayerMap
+PlayerMapView o-- "0..1" PlayerMapRoomDetailsPanel : wybrana dostępna komnata
+PlayerMapView --> IPlayerMapActions : onRoomSelected (kliknięcie komnaty)
+PlayerMapRoomDetailsPanel --> IPlayerMapActions : onRoomDetailsClosed
 
 @enduml
 ```
