@@ -25,11 +25,15 @@ class PlayerMapWindows
 PlayerMapWindows .u.|> IPlayerMapWindows
 PlayerMapWindows --> PlayerMapView
 
-PlayerMapView --> PlayerMapViewModel : renderuje stan
+PlayerMapView --> PlayerMapViewModel
 PlayerMapView --> IPlayerMapActions : onReloadPlayerMap
-PlayerMapView o-- "0..1" PlayerMapRoomDetailsPanel : wybrana dostępna komnata
+PlayerMapView o-- "0..1" PlayerMapRoomDetailsPanel : załadowana mapa z widocznymi komnatami
 PlayerMapView --> IPlayerMapActions : onRoomSelected (kliknięcie komnaty)
 PlayerMapRoomDetailsPanel --> IPlayerMapActions : onRoomDetailsClosed
+
+note right of PlayerMapRoomDetailsPanel
+    Opis komnaty pojawia się po wybraniu dostępnej komnaty.
+end note
 
 @enduml
 ```
